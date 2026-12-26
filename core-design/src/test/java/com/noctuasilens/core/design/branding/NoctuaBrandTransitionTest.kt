@@ -7,9 +7,9 @@ import org.junit.Test
 class NoctuaBrandTransitionTest {
 
     @Test
-    fun catalogContainsAllEightOfficialNoctuaAppsWithMetadata() {
+    fun catalogContainsAllNineOfficialNoctuaAppsWithMetadata() {
         val brands = NoctuaAppBrand.entries
-        assertEquals(8, brands.size)
+        assertEquals(9, brands.size)
         assertEquals(
             listOf(
                 "Centinela",
@@ -17,6 +17,7 @@ class NoctuaBrandTransitionTest {
                 "Iris",
                 "Folio",
                 "Vigilia",
+                "Cifra",
                 "Eco",
                 "Susurro",
                 "Vuelo"

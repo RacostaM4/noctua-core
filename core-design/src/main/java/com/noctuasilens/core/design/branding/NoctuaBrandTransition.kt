@@ -95,6 +95,7 @@ fun NoctuaBrandIconAnimation(
                     NoctuaAppBrand.IRIS -> drawIrisMorph(clamped)
                     NoctuaAppBrand.FOLIO -> drawFolioMorph(clamped)
                     NoctuaAppBrand.VIGILIA -> drawVigiliaMorph(clamped)
+                    NoctuaAppBrand.CIFRA -> drawCifraMorph(clamped)
                     NoctuaAppBrand.ECO -> drawEcoMorph(clamped)
                     NoctuaAppBrand.SUSURRO -> drawSusurroMorph(clamped)
                     NoctuaAppBrand.VUELO -> drawVueloMorph(clamped)
@@ -184,7 +185,7 @@ fun NoctuaBrandSplash(
 }
 
 /**
- * Interactive cinema studio showcasing all 8 Noctua Security brand transitions.
+ * Interactive cinema studio showcasing all 9 Noctua Security brand transitions.
  * Includes a clean recording mode (hides all controls on Obsidian `#0C1116`) for
  * recording promo videos and update announcements.
  */

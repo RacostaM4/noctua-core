@@ -3,7 +3,7 @@ package com.noctuasilens.core.design.branding
 import androidx.compose.runtime.Immutable
 
 /**
- * Official catalog of the 8 applications in the Noctua Security ecosystem
+ * Official catalog of the 9 applications in the Noctua Security ecosystem
  * and their signature animated transitions from the Noctua Owl emblem.
  */
 @Immutable
@@ -36,6 +36,11 @@ enum class NoctuaAppBrand(
         displayName = "Vigilia",
         tagline = "Calendario privado 100% offline",
         transitionDescription = "El búho se eleva hacia la luna creciente que ilumina la cuadrícula del calendario."
+    ),
+    CIFRA(
+        displayName = "Cifra",
+        tagline = "Calculadora privada de alta precisión",
+        transitionDescription = "La mirada del búho se alinea en una retícula esmeralda de precisión matemática."
     ),
     ECO(
         displayName = "Eco",

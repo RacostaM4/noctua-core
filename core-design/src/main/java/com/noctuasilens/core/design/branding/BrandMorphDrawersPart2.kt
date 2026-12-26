@@ -282,3 +282,105 @@ internal fun DrawScope.drawVueloMorph(progress: Float) {
         drawPath(hexCore, NoctuaBrandPalette.EmeraldBright.copy(alpha = wingT))
     }
 }
+
+/**
+ * App 9 morph drawer: CIFRA (precision private calculator).
+ * Owl eyes align into a geometric 2x2 emerald mathematical grid inside a clean frame.
+ */
+internal fun DrawScope.drawCifraMorph(progress: Float) {
+    val act1 = NoctuaTransitionTimeline.easeOutCubic(NoctuaTransitionTimeline.segment(progress, 0.00f, 0.28f))
+    val settleT = NoctuaTransitionTimeline.easeInOutCubic(NoctuaTransitionTimeline.segment(progress, 0.26f, 0.62f))
+    val owlFade = 1f - NoctuaTransitionTimeline.segment(progress, 0.34f, 0.60f)
+
+    drawNoctuaOwlEmblem(
+        emeraldGlow = act1 * 0.85f,
+        overallScale = NoctuaTransitionTimeline.lerp(0.92f, 0.78f, settleT),
+        overallAlpha = act1 * owlFade
+    )
+
+    val frameT = NoctuaTransitionTimeline.easeOutCubic(NoctuaTransitionTimeline.segment(progress, 0.38f, 0.82f))
+    if (frameT > 0.01f) {
+        val frameTop = NoctuaTransitionTimeline.lerp(30f, 22f, frameT)
+        val frameSizeW = NoctuaTransitionTimeline.lerp(46f, 52f, frameT)
+        val frameSizeH = NoctuaTransitionTimeline.lerp(48f, 64f, frameT)
+        val frameLeft = 54f - frameSizeW / 2f
+
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(NoctuaBrandPalette.Emerald.copy(alpha = 0.26f * frameT), Color.Transparent),
+                center = Offset(54f, 54f),
+                radius = 38f
+            ),
+            radius = 38f,
+            center = Offset(54f, 54f)
+        )
+
+        // Outer Obsidian frame with crisp White border
+        drawRoundRect(
+            color = NoctuaBrandPalette.SquircleSurface.copy(alpha = 0.94f * frameT),
+            topLeft = Offset(frameLeft, frameTop),
+            size = Size(frameSizeW, frameSizeH),
+            cornerRadius = CornerRadius(9f, 9f)
+        )
+        drawRoundRect(
+            color = NoctuaBrandPalette.White.copy(alpha = frameT),
+            topLeft = Offset(frameLeft, frameTop),
+            size = Size(frameSizeW, frameSizeH),
+            cornerRadius = CornerRadius(9f, 9f),
+            style = Stroke(width = 2.8f)
+        )
+
+        // Tabular display bar at top of calculator
+        val displayT = NoctuaTransitionTimeline.easeOutCubic(NoctuaTransitionTimeline.segment(progress, 0.56f, 0.94f))
+        if (displayT > 0.01f) {
+            drawRoundRect(
+                color = NoctuaBrandPalette.EmeraldDark.copy(alpha = 0.65f * displayT),
+                topLeft = Offset(frameLeft + 7f, frameTop + 8f),
+                size = Size(frameSizeW - 14f, 12f),
+                cornerRadius = CornerRadius(3.5f, 3.5f)
+            )
+            // Right-aligned tabular result indicator bar
+            val barW = 14f * displayT
+            drawLine(
+                color = NoctuaBrandPalette.EmeraldGlow.copy(alpha = displayT),
+                start = Offset(frameLeft + frameSizeW - 11f - barW, frameTop + 14f),
+                end = Offset(frameLeft + frameSizeW - 11f, frameTop + 14f),
+                strokeWidth = 2.5f,
+                cap = StrokeCap.Round
+            )
+        }
+
+        // 2x2 mathematical keypad grid
+        val gridT = NoctuaTransitionTimeline.easeOutCubic(NoctuaTransitionTimeline.segment(progress, 0.48f, 0.92f))
+        if (gridT > 0.01f) {
+            val cellSize = 15.5f
+            val gap = 6.5f
+            val startX = 54f - cellSize - gap / 2f
+            val startY = frameTop + 26f
+            val strokeOp = Stroke(width = 2.4f, cap = StrokeCap.Round)
+
+            // Top-left cell: +
+            val tl = Offset(startX, startY)
+            drawRoundRect(NoctuaBrandPalette.SquircleBorder.copy(alpha = gridT), tl, Size(cellSize, cellSize), CornerRadius(3.5f, 3.5f))
+            drawLine(NoctuaBrandPalette.White.copy(alpha = gridT), Offset(tl.x + 4.2f, tl.y + cellSize / 2f), Offset(tl.x + cellSize - 4.2f, tl.y + cellSize / 2f), strokeOp.width, StrokeCap.Round)
+            drawLine(NoctuaBrandPalette.White.copy(alpha = gridT), Offset(tl.x + cellSize / 2f, tl.y + 4.2f), Offset(tl.x + cellSize / 2f, tl.y + cellSize - 4.2f), strokeOp.width, StrokeCap.Round)
+
+            // Top-right cell: −
+            val tr = Offset(startX + cellSize + gap, startY)
+            drawRoundRect(NoctuaBrandPalette.SquircleBorder.copy(alpha = gridT), tr, Size(cellSize, cellSize), CornerRadius(3.5f, 3.5f))
+            drawLine(NoctuaBrandPalette.White.copy(alpha = gridT), Offset(tr.x + 4.2f, tr.y + cellSize / 2f), Offset(tr.x + cellSize - 4.2f, tr.y + cellSize / 2f), strokeOp.width, StrokeCap.Round)
+
+            // Bottom-left cell: ×
+            val bl = Offset(startX, startY + cellSize + gap)
+            drawRoundRect(NoctuaBrandPalette.SquircleBorder.copy(alpha = gridT), bl, Size(cellSize, cellSize), CornerRadius(3.5f, 3.5f))
+            drawLine(NoctuaBrandPalette.White.copy(alpha = gridT), Offset(bl.x + 4.6f, bl.y + 4.6f), Offset(bl.x + cellSize - 4.6f, bl.y + cellSize - 4.6f), strokeOp.width, StrokeCap.Round)
+            drawLine(NoctuaBrandPalette.White.copy(alpha = gridT), Offset(bl.x + cellSize - 4.6f, bl.y + 4.6f), Offset(bl.x + 4.6f, bl.y + cellSize - 4.6f), strokeOp.width, StrokeCap.Round)
+
+            // Bottom-right cell: glowing emerald =
+            val br = Offset(startX + cellSize + gap, startY + cellSize + gap)
+            drawRoundRect(NoctuaBrandPalette.Emerald.copy(alpha = gridT), br, Size(cellSize, cellSize), CornerRadius(3.5f, 3.5f))
+            drawLine(NoctuaBrandPalette.DarkInk.copy(alpha = gridT), Offset(br.x + 4.2f, br.y + 5.6f), Offset(br.x + cellSize - 4.2f, br.y + 5.6f), strokeOp.width, StrokeCap.Round)
+            drawLine(NoctuaBrandPalette.DarkInk.copy(alpha = gridT), Offset(br.x + 4.2f, br.y + cellSize - 5.6f), Offset(br.x + cellSize - 4.2f, br.y + cellSize - 5.6f), strokeOp.width, StrokeCap.Round)
+        }
+    }
+}

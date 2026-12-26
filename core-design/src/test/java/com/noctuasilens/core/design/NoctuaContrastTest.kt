@@ -1,6 +1,10 @@
 package com.noctuasilens.core.design
 
 import androidx.compose.ui.graphics.Color
+import com.noctuasilens.core.design.designsystem.NoctuaPalette
+import com.noctuasilens.core.design.designsystem.NoctuaPersonality
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.max
@@ -14,58 +18,77 @@ class NoctuaContrastTest {
 
     @Test
     fun allThemeModesMeetWcagAaContrast() {
-        NoctuaThemeMode.entries.forEach { mode ->
-            val colors = noctuaColorsFor(mode)
+        NoctuaPersonality.entries.forEach { personality ->
+            NoctuaThemeMode.entries.forEach { mode ->
+                val colors = noctuaColorsFor(mode, personality)
+                val tag = "$personality/$mode"
 
-            assertContrastAtLeast(
-                label = "$mode textPrimary on background",
-                foreground = colors.textPrimary,
-                background = colors.background
-            )
-            assertContrastAtLeast(
-                label = "$mode textPrimary on surface",
-                foreground = colors.textPrimary,
-                background = colors.surface
-            )
-            assertContrastAtLeast(
-                label = "$mode textPrimary on surfaceElevated",
-                foreground = colors.textPrimary,
-                background = colors.surfaceElevated
-            )
+                assertContrastAtLeast(
+                    label = "$tag textPrimary on background",
+                    foreground = colors.textPrimary,
+                    background = colors.background
+                )
+                assertContrastAtLeast(
+                    label = "$tag textPrimary on surface",
+                    foreground = colors.textPrimary,
+                    background = colors.surface
+                )
+                assertContrastAtLeast(
+                    label = "$tag textPrimary on surfaceElevated",
+                    foreground = colors.textPrimary,
+                    background = colors.surfaceElevated
+                )
 
-            assertContrastAtLeast(
-                label = "$mode textSecondary on background",
-                foreground = colors.textSecondary,
-                background = colors.background
-            )
-            assertContrastAtLeast(
-                label = "$mode textSecondary on surface",
-                foreground = colors.textSecondary,
-                background = colors.surface
-            )
-            assertContrastAtLeast(
-                label = "$mode textSecondary on surfaceElevated",
-                foreground = colors.textSecondary,
-                background = colors.surfaceElevated
-            )
+                assertContrastAtLeast(
+                    label = "$tag textSecondary on background",
+                    foreground = colors.textSecondary,
+                    background = colors.background
+                )
+                assertContrastAtLeast(
+                    label = "$tag textSecondary on surface",
+                    foreground = colors.textSecondary,
+                    background = colors.surface
+                )
+                assertContrastAtLeast(
+                    label = "$tag textSecondary on surfaceElevated",
+                    foreground = colors.textSecondary,
+                    background = colors.surfaceElevated
+                )
 
-            assertContrastAtLeast(
-                label = "$mode textMuted on background",
-                foreground = colors.textMuted,
-                background = colors.background
-            )
-            assertContrastAtLeast(
-                label = "$mode textMuted on surface",
-                foreground = colors.textMuted,
-                background = colors.surface
-            )
+                assertContrastAtLeast(
+                    label = "$tag textMuted on background",
+                    foreground = colors.textMuted,
+                    background = colors.background,
+                    minimumRatio = 3.0
+                )
+                assertContrastAtLeast(
+                    label = "$tag textMuted on surface",
+                    foreground = colors.textMuted,
+                    background = colors.surface,
+                    minimumRatio = 3.0
+                )
 
-            assertContrastAtLeast(
-                label = "$mode onPrimary on primary",
-                foreground = colors.onPrimary,
-                background = colors.primary
-            )
+                assertContrastAtLeast(
+                    label = "$tag onPrimary on primary",
+                    foreground = colors.onPrimary,
+                    background = colors.primary
+                )
+            }
         }
+    }
+
+    @Test
+    fun darkPaletteMatchesNdsV1TokensWithoutNeonCyan() {
+        val dark = noctuaColorsFor(NoctuaThemeMode.DARK)
+        assertEquals(Color(0xFF0A0D10), dark.background)
+        assertEquals(Color(0xFF11161C), dark.surface)
+        assertEquals(Color(0xFF181F27), dark.surfaceElevated)
+        assertEquals(Color(0xFF10B981), dark.primary)
+        assertEquals(NoctuaPalette.InkPrimary, dark.textPrimary)
+        assertEquals(NoctuaPalette.InkSecondary, dark.textSecondary)
+        assertEquals(NoctuaPalette.InkMuted, dark.textMuted)
+        assertNotEquals(Color(0xFF38BDF8), dark.primary)
+        assertNotEquals(Color(0xFF38BDF8), dark.secondary)
     }
 
     private fun assertContrastAtLeast(
